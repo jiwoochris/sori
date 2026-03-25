@@ -1,0 +1,19 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - yarn install
+    build:
+      commands:
+        # 빌드 시 환경 변수를 참조할 수 있게 함
+        - env | grep -E '^(NEXT_PUBLIC_|MONGODB_|GOOGLE_)' > .env.production
+        - yarn run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - .next/cache/**/*
+      - node_modules/**/*
